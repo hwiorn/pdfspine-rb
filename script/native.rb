@@ -11,8 +11,7 @@ module Native
 
   def self.abis(platform)
     case platform
-    when "x64-mingw-ucrt" then ABIS
-    when *BASE then ABIS + %w[4.1]
+    when *BASE then ABIS
     else raise ArgumentError, "unsupported platform: #{platform}"
     end
   end
