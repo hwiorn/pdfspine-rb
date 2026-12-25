@@ -7,10 +7,13 @@ require "tmpdir"
 module Native
   ABIS = %w[3.1 3.2 3.3 3.4 4.0].freeze
   BASE = %w[x86_64-linux-gnu aarch64-linux-gnu arm64-darwin x86_64-darwin x64-mingw-ucrt].freeze
-  PLATFORMS = BASE.freeze
+  CONTAINERS = %w[x86_64-linux-musl aarch64-linux-musl].freeze
+  PLATFORMS = (BASE + CONTAINERS + %w[aarch64-mingw-ucrt]).freeze
 
   def self.abis(platform)
     case platform
+    when "aarch64-mingw-ucrt" then %w[4.0]
+    when *CONTAINERS then %w[4.0]
     when *BASE then ABIS
     else raise ArgumentError, "unsupported platform: #{platform}"
     end
@@ -29,9 +32,10 @@ module Native
       FileUtils.cp_r(debug, "symbols") if File.exist?(debug)
       system("strip", "-S", binary, exception: true)
     else
+      copy = platform == "aarch64-mingw-ucrt" ? "llvm-objcopy" : "objcopy"
       debug = "symbols/#{name}.debug"
-      system("objcopy", "--only-keep-debug", binary, debug, exception: true)
-      system("objcopy", "--strip-debug", "--add-gnu-debuglink=#{debug}", binary, exception: true)
+      system(copy, "--only-keep-debug", binary, debug, exception: true)
+      system(copy, "--strip-debug", "--add-gnu-debuglink=#{debug}", binary, exception: true)
     end
     FileUtils.cp(binary, "native/#{abi}/#{name}")
   end
