@@ -1,0 +1,22 @@
+module Pdfspine
+  VERSION: String
+  ABI_VERSION: Integer
+  REQUEST_SCHEMA_VERSION: String
+  RESPONSE_SCHEMA_VERSION: String
+
+  class Error < StandardError
+    attr_reader code: String?
+    def initialize: (String message, ?code: String?) -> void
+  end
+
+  def self.native_version: () -> String
+  def self.invoke_json: (String request_json) -> String
+  def self.invoke: (String | Hash[untyped, untyped] request) -> Hash[String, untyped]
+  def self.capabilities: () -> Hash[String, untyped]
+  def self.extract_text: (String path, **untyped options) -> Hash[String, untyped]
+  def self.extract_tables_raw: (String path, **untyped options) -> Hash[String, untyped]
+  def self.analyze_raw: (String path, **untyped options) -> Hash[String, untyped]
+  def self.render_page_png: (String path, **untyped options) -> Hash[String, untyped]
+  def self.export_retypeset: (String path, **untyped options) -> Hash[String, untyped]
+  def self.export_appendix: (String path, **untyped options) -> Hash[String, untyped]
+end

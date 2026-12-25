@@ -1,0 +1,24 @@
+[package]
+name = "pdfspine_rb"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Native Ruby bindings for the pdfspine PDF engine"
+rust-version = "1.88"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+base64 = "0.22"
+magnus = "0.9.4"
+pdf-api = { git = "https://github.com/VoldemortGin/pdfspine", rev = "5a1f22e23e403897439ecae96e0f3a5e4073a27b" }
+pdf-core = { git = "https://github.com/VoldemortGin/pdfspine", rev = "5a1f22e23e403897439ecae96e0f3a5e4073a27b" }
+pdf-fonts = { git = "https://github.com/VoldemortGin/pdfspine", rev = "5a1f22e23e403897439ecae96e0f3a5e4073a27b" }
+pdf-text = { git = "https://github.com/VoldemortGin/pdfspine", rev = "5a1f22e23e403897439ecae96e0f3a5e4073a27b" }
+rb-sys = { version = "0.9.128", features = ["stable-api-compiled-fallback"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+ttf-parser = { version = "0.25", default-features = false, features = ["std", "glyph-names"] }
