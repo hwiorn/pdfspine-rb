@@ -594,8 +594,8 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "pdf-api"
-version = "0.11.0"
-source = "git+https://github.com/VoldemortGin/pdfspine?rev=5a1f22e23e403897439ecae96e0f3a5e4073a27b#5a1f22e23e403897439ecae96e0f3a5e4073a27b"
+version = "0.12.2"
+source = "git+https://github.com/VoldemortGin/pdfspine?rev=1a57459cb3e1da66bba99e26ba29270fed41f810#1a57459cb3e1da66bba99e26ba29270fed41f810"
 dependencies = [
  "bytes",
  "pdf-core",
@@ -611,8 +611,8 @@ dependencies = [
 
 [[package]]
 name = "pdf-core"
-version = "0.11.0"
-source = "git+https://github.com/VoldemortGin/pdfspine?rev=5a1f22e23e403897439ecae96e0f3a5e4073a27b#5a1f22e23e403897439ecae96e0f3a5e4073a27b"
+version = "0.12.2"
+source = "git+https://github.com/VoldemortGin/pdfspine?rev=1a57459cb3e1da66bba99e26ba29270fed41f810#1a57459cb3e1da66bba99e26ba29270fed41f810"
 dependencies = [
  "bytes",
  "flate2",
@@ -623,8 +623,8 @@ dependencies = [
 
 [[package]]
 name = "pdf-crypto"
-version = "0.11.0"
-source = "git+https://github.com/VoldemortGin/pdfspine?rev=5a1f22e23e403897439ecae96e0f3a5e4073a27b#5a1f22e23e403897439ecae96e0f3a5e4073a27b"
+version = "0.12.2"
+source = "git+https://github.com/VoldemortGin/pdfspine?rev=1a57459cb3e1da66bba99e26ba29270fed41f810#1a57459cb3e1da66bba99e26ba29270fed41f810"
 dependencies = [
  "aes",
  "cbc",
@@ -637,8 +637,8 @@ dependencies = [
 
 [[package]]
 name = "pdf-edit"
-version = "0.11.0"
-source = "git+https://github.com/VoldemortGin/pdfspine?rev=5a1f22e23e403897439ecae96e0f3a5e4073a27b#5a1f22e23e403897439ecae96e0f3a5e4073a27b"
+version = "0.12.2"
+source = "git+https://github.com/VoldemortGin/pdfspine?rev=1a57459cb3e1da66bba99e26ba29270fed41f810#1a57459cb3e1da66bba99e26ba29270fed41f810"
 dependencies = [
  "pdf-core",
  "pdf-fonts",
@@ -648,8 +648,8 @@ dependencies = [
 
 [[package]]
 name = "pdf-fonts"
-version = "0.11.0"
-source = "git+https://github.com/VoldemortGin/pdfspine?rev=5a1f22e23e403897439ecae96e0f3a5e4073a27b#5a1f22e23e403897439ecae96e0f3a5e4073a27b"
+version = "0.12.2"
+source = "git+https://github.com/VoldemortGin/pdfspine?rev=1a57459cb3e1da66bba99e26ba29270fed41f810#1a57459cb3e1da66bba99e26ba29270fed41f810"
 dependencies = [
  "pdf-core",
  "smol_str",
@@ -659,8 +659,8 @@ dependencies = [
 
 [[package]]
 name = "pdf-image"
-version = "0.11.0"
-source = "git+https://github.com/VoldemortGin/pdfspine?rev=5a1f22e23e403897439ecae96e0f3a5e4073a27b#5a1f22e23e403897439ecae96e0f3a5e4073a27b"
+version = "0.12.2"
+source = "git+https://github.com/VoldemortGin/pdfspine?rev=1a57459cb3e1da66bba99e26ba29270fed41f810#1a57459cb3e1da66bba99e26ba29270fed41f810"
 dependencies = [
  "fax",
  "flate2",
@@ -677,8 +677,8 @@ dependencies = [
 
 [[package]]
 name = "pdf-markdown"
-version = "0.11.0"
-source = "git+https://github.com/VoldemortGin/pdfspine?rev=5a1f22e23e403897439ecae96e0f3a5e4073a27b#5a1f22e23e403897439ecae96e0f3a5e4073a27b"
+version = "0.12.2"
+source = "git+https://github.com/VoldemortGin/pdfspine?rev=1a57459cb3e1da66bba99e26ba29270fed41f810#1a57459cb3e1da66bba99e26ba29270fed41f810"
 dependencies = [
  "pdf-core",
  "pdf-edit",
@@ -689,8 +689,8 @@ dependencies = [
 
 [[package]]
 name = "pdf-ocr"
-version = "0.11.0"
-source = "git+https://github.com/VoldemortGin/pdfspine?rev=5a1f22e23e403897439ecae96e0f3a5e4073a27b#5a1f22e23e403897439ecae96e0f3a5e4073a27b"
+version = "0.12.2"
+source = "git+https://github.com/VoldemortGin/pdfspine?rev=1a57459cb3e1da66bba99e26ba29270fed41f810#1a57459cb3e1da66bba99e26ba29270fed41f810"
 dependencies = [
  "pdf-core",
  "pdf-edit",
@@ -702,8 +702,8 @@ dependencies = [
 
 [[package]]
 name = "pdf-render"
-version = "0.11.0"
-source = "git+https://github.com/VoldemortGin/pdfspine?rev=5a1f22e23e403897439ecae96e0f3a5e4073a27b#5a1f22e23e403897439ecae96e0f3a5e4073a27b"
+version = "0.12.2"
+source = "git+https://github.com/VoldemortGin/pdfspine?rev=1a57459cb3e1da66bba99e26ba29270fed41f810#1a57459cb3e1da66bba99e26ba29270fed41f810"
 dependencies = [
  "pdf-core",
  "pdf-fonts",
@@ -716,8 +716,8 @@ dependencies = [
 
 [[package]]
 name = "pdf-text"
-version = "0.11.0"
-source = "git+https://github.com/VoldemortGin/pdfspine?rev=5a1f22e23e403897439ecae96e0f3a5e4073a27b#5a1f22e23e403897439ecae96e0f3a5e4073a27b"
+version = "0.12.2"
+source = "git+https://github.com/VoldemortGin/pdfspine?rev=1a57459cb3e1da66bba99e26ba29270fed41f810#1a57459cb3e1da66bba99e26ba29270fed41f810"
 dependencies = [
  "pdf-core",
  "pdf-fonts",
@@ -1067,7 +1067,7 @@ dependencies = [
 [[package]]
 name = "tiny-skia"
 version = "0.11.4"
-source = "git+https://github.com/VoldemortGin/pdfspine?rev=5a1f22e23e403897439ecae96e0f3a5e4073a27b#5a1f22e23e403897439ecae96e0f3a5e4073a27b"
+source = "git+https://github.com/VoldemortGin/pdfspine?rev=1a57459cb3e1da66bba99e26ba29270fed41f810#1a57459cb3e1da66bba99e26ba29270fed41f810"
 dependencies = [
  "arrayref",
  "arrayvec",

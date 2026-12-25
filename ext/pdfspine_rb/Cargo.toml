@@ -13,10 +13,10 @@ crate-type = ["cdylib"]
 [dependencies]
 base64 = "0.22"
 magnus = "0.9.4"
-pdf-api = { git = "https://github.com/VoldemortGin/pdfspine", rev = "5a1f22e23e403897439ecae96e0f3a5e4073a27b" }
-pdf-core = { git = "https://github.com/VoldemortGin/pdfspine", rev = "5a1f22e23e403897439ecae96e0f3a5e4073a27b" }
-pdf-fonts = { git = "https://github.com/VoldemortGin/pdfspine", rev = "5a1f22e23e403897439ecae96e0f3a5e4073a27b" }
-pdf-text = { git = "https://github.com/VoldemortGin/pdfspine", rev = "5a1f22e23e403897439ecae96e0f3a5e4073a27b" }
+pdf-api = { git = "https://github.com/VoldemortGin/pdfspine", rev = "1a57459cb3e1da66bba99e26ba29270fed41f810" }
+pdf-core = { git = "https://github.com/VoldemortGin/pdfspine", rev = "1a57459cb3e1da66bba99e26ba29270fed41f810" }
+pdf-fonts = { git = "https://github.com/VoldemortGin/pdfspine", rev = "1a57459cb3e1da66bba99e26ba29270fed41f810" }
+pdf-text = { git = "https://github.com/VoldemortGin/pdfspine", rev = "1a57459cb3e1da66bba99e26ba29270fed41f810" }
 rb-sys = { version = "0.9.128", features = ["stable-api-compiled-fallback"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
