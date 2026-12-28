@@ -10,6 +10,16 @@ module Publisher
     ["pdfspine-rb-#{version}.gem"] + Native::PLATFORMS.map { |platform| "pdfspine-rb-#{version}-#{platform}.gem" }
   end
 
+  def self.remote(response)
+    return {} if response.is_a?(Net::HTTPNotFound)
+
+    response.value
+    JSON.parse(response.body).to_h do |entry|
+      suffix = entry.fetch("platform") == "ruby" ? "" : "-#{entry.fetch('platform')}"
+      ["pdfspine-rb-#{entry.fetch('number')}#{suffix}.gem", entry.fetch("sha")]
+    end
+  end
+
   def self.pending(version, sums, remote)
     files = names(version)
     abort "unexpected package set" unless Dir["*.gem"].sort == files.sort
@@ -28,11 +38,7 @@ if $PROGRAM_NAME == __FILE__
   version = ENV.fetch("GITHUB_REF_NAME").delete_prefix("v")
   abort "invalid release version" unless version.match?(/\A\d+\.\d+\.\d+\z/)
   response = Net::HTTP.get_response(URI("https://rubygems.org/api/v1/versions/pdfspine-rb.json"))
-  response.value
-  remote = JSON.parse(response.body).to_h do |entry|
-    suffix = entry.fetch("platform") == "ruby" ? "" : "-#{entry.fetch('platform')}"
-    ["pdfspine-rb-#{entry.fetch('number')}#{suffix}.gem", entry.fetch("sha")]
-  end
+  remote = Publisher.remote(response)
   sums = File.readlines("SHA256SUMS", chomp: true).to_h { |line| line.split("  ", 2).reverse }
   Publisher.pending(version, sums, remote).each do |file|
     system("gem", "push", file, "--host", "https://rubygems.org", exception: true)
