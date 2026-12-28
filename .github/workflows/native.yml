@@ -90,8 +90,7 @@ jobs:
 
   package:
     needs: compile
-    if: inputs.publish_tag == ''
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.compile.result == 'success' && inputs.publish_tag == '' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -118,8 +117,7 @@ jobs:
 
   verify:
     needs: package
-    if: inputs.publish_tag == ''
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.package.result == 'success' && inputs.publish_tag == '' }}
     strategy:
       fail-fast: false
       matrix:
