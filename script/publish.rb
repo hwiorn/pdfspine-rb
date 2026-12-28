@@ -35,7 +35,7 @@ module Publisher
 end
 
 if $PROGRAM_NAME == __FILE__
-  version = ENV.fetch("GITHUB_REF_NAME").delete_prefix("v")
+  version = ENV.fetch("RELEASE_TAG") { ENV.fetch("GITHUB_REF_NAME") }.delete_prefix("v")
   abort "invalid release version" unless version.match?(/\A\d+\.\d+\.\d+\z/)
   response = Net::HTTP.get_response(URI("https://rubygems.org/api/v1/versions/pdfspine-rb.json"))
   remote = Publisher.remote(response)
