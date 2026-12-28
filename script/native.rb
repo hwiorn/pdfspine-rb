@@ -5,7 +5,7 @@ require "rubygems/package"
 require "tmpdir"
 
 module Native
-  ABIS = %w[3.1 3.2 3.3 3.4 4.0].freeze
+  ABIS = %w[3.1 3.2 3.3 3.4 4.0 4.1].freeze
   BASE = %w[x86_64-linux-gnu aarch64-linux-gnu arm64-darwin x86_64-darwin x64-mingw-ucrt].freeze
   CONTAINERS = %w[x86_64-linux-musl aarch64-linux-musl].freeze
   PLATFORMS = (BASE + CONTAINERS + %w[aarch64-mingw-ucrt]).freeze
